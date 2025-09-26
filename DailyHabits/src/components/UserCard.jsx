@@ -55,6 +55,7 @@ function UserCard({ user, onToggle, onDelete }) {
         userName={user.name}
         onToggle={onToggle}
         onDelete={onDelete}
+        
       />
     </div>
   );

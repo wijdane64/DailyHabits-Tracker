@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Userlist from "./UserList"; 
-function AddRoutine  () {
+function AddRoutine  ({onAddRoutine}) {
   const [routine, setRoutine] = useState("");
   const [user, setUser] = useState("Sofia");
 
@@ -14,7 +14,7 @@ function AddRoutine  () {
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit ={onAddRoutine}
       style={{
         display: "flex",
         alignItems: "center",

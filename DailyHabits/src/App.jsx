@@ -1,13 +1,13 @@
 import './App.css'
 import { useState } from 'react';
-import AddRoutine from './AddRoutineForm';
-import UserCard from './UserCard';  
+import AddRoutine from './components/AddRoutineForm';
+import UserCard from './components/UserCard';  
 function App() {
   const [users, setUsers] = useState([
     { 
       name: "wijdane", 
       routines: [
-        { text: "Sport", completed: false },
+        { text: "marcher 5 000 pas", completed: false },
         { text: "Lecture", completed: true }
       ],
       image: "Photo profile.jpg"
@@ -15,7 +15,8 @@ function App() {
     { 
       name: "Bob", 
       routines: [
-        { text: "Code", completed: false }
+        { text: "🏃‍♂️ Faire du sport 30 min", completed: false }
+        
       ],
       image: "https://cdn.pixabay.com/photo/2024/05/15/19/48/handsome-8764410_640.png"
     },
@@ -66,7 +67,7 @@ function App() {
       <h1 className="text-5xl font-bold text-purple-700 p-4 mt-10 text-center ">
         Daily Habits Tracker
       </h1>
-      <AddRoutine />
+      <AddRoutine onAddRoutine={addRoutine} />
       <div style={{ display: "flex", gap: 20, flexWrap: "wrap", marginTop: 20 }}>
         {users.map((u, i) => (
           <UserCard 
@@ -74,6 +75,7 @@ function App() {
             user={u} 
             onToggle={toggleRoutine} 
             onDelete={deleteRoutine} 
+            onAddRoutine={addRoutine}
           />
         ))}
       </div>
