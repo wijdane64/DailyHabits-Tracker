@@ -1,20 +1,28 @@
 import { useState } from "react";
 import Userlist from "./UserList"; 
-function AddRoutine  ({onAddRoutine}) {
+
+function AddRoutine({ users ,setUsers}) {
   const [routine, setRoutine] = useState("");
-  const [user, setUser] = useState("Sofia");
+  const [selectedUser, setSelectedUser] = useState("") 
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    if (routine.trim() === "") return;
-    console.log("Nouvelle routine:", routine, "Utilisateur:", user);
+     e.preventDefault() 
+    if (!routine.trim() || !selectedUser) return 
+
+    setUsers(prev =>
+      prev.map(u =>
+        u.name === selectedUser
+          ? { ...u, routines: [...u.routines, { text: routine, completed: false }] }
+          : u
+      )
+    );
 
     setRoutine("");
   };
 
   return (
     <form
-      onSubmit ={onAddRoutine}
+      onSubmit={handleSubmit}
       style={{
         display: "flex",
         alignItems: "center",
@@ -38,8 +46,8 @@ function AddRoutine  ({onAddRoutine}) {
         }}
       />
 
-    
-      <Userlist value={user} onChange={setUser} />
+      <Userlist users={users} selectedUser={selectedUser}
+          onChange={setSelectedUser} />
 
       <button
         type="submit"

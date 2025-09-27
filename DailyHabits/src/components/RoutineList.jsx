@@ -2,10 +2,10 @@ import RoutineCard from "./RoutineCard";
 
 function RoutineList({ routines, userName, onToggle, onDelete }) {
   return (
-    <div>
-      {routines.map((r, i) => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      {routines.map((r) => (
         <RoutineCard
-          key={i}
+          key={r.text}       
           routine={r}
           userName={userName}
           onToggle={onToggle}

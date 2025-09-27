@@ -18,14 +18,14 @@ function RoutineCard({ routine, userName, onToggle, onDelete }) {
         <button
           onClick={() => onToggle(userName, routine.text)}
           style={{
-            background: "#82EECC",
+            background: routine.completed ? "yellow" :  "#da84eeff",
             border: "none",
             borderRadius: 4,
             cursor: "pointer",
             padding: "3px 6px",
           }}
         >
-          ✅
+          {routine.completed ? "Annuler" : "Fait"}
         </button>
         <button
           onClick={() => onDelete(userName, routine.text)}
@@ -37,7 +37,7 @@ function RoutineCard({ routine, userName, onToggle, onDelete }) {
             padding: "3px 6px",
           }}
         >
-          ❌
+          suprimer
         </button>
       </div>
     </div>

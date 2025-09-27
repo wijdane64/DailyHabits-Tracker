@@ -1,12 +1,10 @@
-import { useState } from "react";
 
-function Userlist({ value, onChange }) {
-
-  const [users] = useState(["wijdane", "Bob", "sofia"]);
+function Userlist({ users,selectedUser, onChange }) {
 
   return (
     <select
-      value={value}                
+      name="user" 
+        value={selectedUser}                
       onChange={(e) => onChange(e.target.value)}
       style={{
         padding: "10px",
@@ -15,8 +13,8 @@ function Userlist({ value, onChange }) {
       }}
     >
       {users.map((user, index) => (
-        <option key={index} value={user}>
-          {user}
+        <option key={index} value={user.name}>
+          {user.name}
         </option>
       ))}
     </select>
